@@ -426,6 +426,24 @@ document.getElementById("save").onclick = async () => {
     if (!canEdit) return;
 
     try {
+        const user = auth.currentUser;
+
+        await setDoc(doc(db, "sheets", "main"), {
+            cells: cells,
+            updatedBy: user.email,
+            updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        status.textContent = "Изменения успешно сохранены!";
+
+    } catch (error) {
+        status.textContent = "Ошибка сохранения: " + error.message;
+    }
+};
+
+    if (!canEdit) return;
+
+    try {
         await setDoc(doc(db, "sheets", "main"), {
             cells: cells
         });
