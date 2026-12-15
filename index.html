@@ -1,919 +1,920 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorkTable — Рабочее пространство</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkTable</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f5f9;
-    color: #253247;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #202938;
+    }
 
-header {
-    background: #173b70;
-    color: white;
-    padding: 18px 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+    .header {
+      background: #172b4d;
+      color: white;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-header h2 {
-    margin: 0;
-    font-size: 23px;
-}
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
 
-.container {
-    max-width: 1250px;
-    margin: 30px auto;
-    padding: 15px;
-}
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-.panel {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px #0000000c;
-    margin-bottom: 20px;
-}
+    .container {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 18px;
+    }
 
-.auth {
-    max-width: 420px;
-    margin: 90px auto;
-    text-align: center;
-}
+    .panel, .auth-box {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    }
 
-input, button {
-    font-size: 14px;
-}
+    .auth-box {
+      max-width: 420px;
+      margin: 70px auto;
+    }
 
-.auth input {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0;
-    border: 1px solid #d5dce6;
-    border-radius: 7px;
-}
+    h2 {
+      margin-top: 0;
+    }
 
-button {
-    background: #2463ad;
-    color: white;
-    border: none;
-    padding: 11px 16px;
-    border-radius: 7px;
-    cursor: pointer;
-    margin: 4px;
-}
+    input, button {
+      font: inherit;
+    }
 
-button:hover {
-    background: #174b88;
-}
+    .auth-box input,
+    .search-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d7dce5;
+      border-radius: 7px;
+      margin: 7px 0 14px;
+      outline: none;
+    }
 
-button:disabled {
-    background: #aab4c1;
-    cursor: not-allowed;
-}
+    input:focus {
+      border-color: #3478f6;
+    }
 
-.hidden {
-    display: none !important;
-}
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 10px 15px;
+      cursor: pointer;
+      background: #3478f6;
+      color: white;
+      transition: 0.2s;
+    }
 
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 15px 0;
-}
+    button:hover {
+      opacity: 0.88;
+    }
 
-.toolbar button {
-    margin: 0;
-}
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
-.table-wrap {
-    overflow: auto;
-    width: 100%;
-    border-radius: 8px;
-}
+    .secondary {
+      background: #e8edf5;
+      color: #26354d;
+    }
 
-table {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 650px;
-    background: white;
-}
+    .danger {
+      background: #e34b4b;
+    }
 
-th, td {
-    border: 1px solid #dce2eb;
-    min-width: 140px;
-}
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0;
+    }
 
-th {
-    background: #eaf0f8;
-    padding: 13px;
-    color: #294568;
-}
+    .info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #667085;
+      font-size: 14px;
+      margin-top: 12px;
+    }
 
-td input {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    outline: none;
-    background: transparent;
-}
+    .role {
+      background: #e7efff;
+      color: #2458ae;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
 
-td input:focus {
-    background: #edf5ff;
-    outline: 2px solid #3983d5;
-}
+    .table-wrap {
+      overflow: auto;
+      max-height: 65vh;
+      border: 1px solid #e1e5ec;
+      border-radius: 8px;
+    }
 
-.info {
-    background: #eef4fc;
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 18px;
-}
+    table {
+      border-collapse: collapse;
+      min-width: 100%;
+      background: white;
+    }
 
-.small {
-    font-size: 13px;
-    color: #718096;
-}
+    td {
+      border: 1px solid #e1e5ec;
+      min-width: 150px;
+      padding: 0;
+    }
 
-#status {
-    color: #16804a;
-    font-size: 14px;
-}
+    td:first-child {
+      min-width: 45px;
+      width: 45px;
+      text-align: center;
+      background: #f5f7fa;
+      color: #7b8493;
+      font-size: 13px;
+    }
 
-#search {
-    padding: 12px;
-    width: 100%;
-    border: 1px solid #d5dce6;
-    border-radius: 7px;
-    margin-bottom: 15px;
-}
+    td input {
+      width: 100%;
+      min-width: 140px;
+      border: none;
+      padding: 12px;
+      outline: none;
+      background: transparent;
+    }
 
-.role {
-    display: inline-block;
-    background: #eaf0f8;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-}
+    td input:focus {
+      background: #eef4ff;
+      box-shadow: inset 0 0 0 2px #3478f6;
+    }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #8491a3;
-    font-size: 13px;
-}
-</style>
+    td input:disabled {
+      color: #202938;
+      cursor: default;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #667085;
+    }
+
+    .status.error {
+      color: #d93025;
+    }
+
+    .status.success {
+      color: #16834a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 15px;
+      color: #3478f6;
+      cursor: pointer;
+    }
+
+    .muted {
+      color: #667085;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 15px;
+      }
+
+      .container {
+        padding: 0 10px;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      .toolbar button {
+        flex: 1 1 42%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <h2>WorkTable</h2>
-    <button id="logout" class="hidden">Выйти</button>
-</header>
+  <header class="header">
+    <div class="logo">WorkTable</div>
 
-<!-- АВТОРИЗАЦИЯ -->
-
-<div id="auth" class="panel auth">
-
-    <h2>Добро пожаловать!</h2>
-    <p class="small">Войдите в рабочее пространство</p>
-
-    <input
-        id="email"
-        type="email"
-        placeholder="Электронная почта"
-    >
-
-    <input
-        id="password"
-        type="password"
-        placeholder="Пароль"
-    >
-
-    <button id="login">Войти</button>
-
-    <button id="register">Регистрация</button>
-
-    <p id="message"></p>
-
-</div>
-
-<!-- ОСНОВНОЙ САЙТ -->
-
-<div id="workspace" class="container hidden">
-
-    <div class="panel">
-
-        <h2>Рабочее пространство</h2>
-
-        <p>
-            Пользователь:
-            <b id="userEmail"></b>
-        </p>
-
-        <p>
-            Ваша роль:
-            <span class="role" id="userRole"></span>
-        </p>
-
-        <p class="small" id="accessInfo"></p>
-
+    <div class="header-right hidden" id="headerUser">
+      <span id="userEmail"></span>
+      <span class="role" id="userRole"></span>
+      <button class="secondary" id="logoutBtn">Выйти</button>
     </div>
+  </header>
 
-    <div class="panel">
+  <main class="container">
 
-        <h2>Рабочая таблица</h2>
+    <!-- Авторизация -->
+    <section class="auth-box" id="authSection">
+      <h2 id="authTitle">Вход в WorkTable</h2>
 
-        <p class="small">
-            Общая таблица сотрудников организации
-        </p>
-
+      <form id="authForm">
+        <label>Email</label>
         <input
-            id="search"
-            type="text"
-            placeholder="Поиск по таблице..."
+          type="email"
+          id="email"
+          placeholder="Введите email"
+          required
         >
 
-        <div class="toolbar">
+        <label>Пароль</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Введите пароль"
+          minlength="6"
+          required
+        >
 
-            <button id="addRow">
-                + Добавить строку
-            </button>
+        <button type="submit" id="authBtn" style="width:100%">
+          Войти
+        </button>
+      </form>
 
-            <button id="addCol">
-                + Добавить столбец
-            </button>
+      <div class="auth-switch" id="switchAuth">
+        Нет аккаунта? Зарегистрироваться
+      </div>
 
-            <button id="save">
-                Сохранить изменения
-            </button>
+      <div class="status" id="authStatus"></div>
+    </section>
 
-            <button id="export">
-                Скачать CSV
-            </button>
+    <!-- Рабочая таблица -->
+    <section class="panel hidden" id="workspace">
 
-        </div>
+      <h2>Рабочая таблица</h2>
 
-        <div class="table-wrap">
+      <div class="muted" id="permissionText">
+        Загрузка прав доступа...
+      </div>
 
-            <table id="dataTable"></table>
+      <div class="toolbar">
+        <button id="addRowBtn">＋ Добавить строку</button>
+        <button id="addColBtn">＋ Добавить столбец</button>
+        <button class="secondary" id="saveBtn">Сохранить</button>
+        <button class="secondary" id="exportBtn">Экспорт CSV</button>
+      </div>
 
-        </div>
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Поиск по таблице..."
+      >
 
-        <div class="info">
+      <div class="table-wrap">
+        <table id="dataTable">
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
 
-            <b>Информация о сохранении</b>
+      <div class="info">
+        <span id="rowCount">Строк: 0</span>
+        <span id="colCount">Столбцов: 0</span>
+        <span id="updatedInfo">Последнее обновление: —</span>
+      </div>
 
-            <p id="savedBy">
-                Кто сохранил: пока нет данных
-            </p>
+      <div class="status" id="saveStatus">
+        Подключение к таблице...
+      </div>
 
-            <p id="savedAt">
-                Дата сохранения: —
-            </p>
+    </section>
 
-        </div>
+  </main>
 
-        <p id="status">Подключение...</p>
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-    </div>
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-</div>
-
-<footer>
-    WorkTable © 2026 | Рабочее пространство
-</footer>
-
-
-<script type="module">
-
-// =====================================
-// 1. ПОДКЛЮЧЕНИЕ FIREBASE
-// =====================================
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    onSnapshot,
-    serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-
-// ТВОЯ КОНФИГУРАЦИЯ FIREBASE
-
-const firebaseConfig = {
-
-    apiKey: "AIzaSyCEZMGacGQEMxQ4frp4wyfGv1050L_86h8",
-
-    authDomain: "workspace-portal-32c3c.firebaseapp.com",
-
-    projectId: "workspace-portal-32c3c",
-
-    storageBucket: "workspace-portal-32c3c.firebasestorage.app",
-
-    messagingSenderId: "548400991853",
-
-    appId: "1:548400991853:web:e2841cfd714ecd88def964",
-
-    measurementId: "G-PV966TYQ7N"
-
-};
-
-const app = initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-
-const db = getFirestore(app);
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-// =====================================
-// 2. ПЕРЕМЕННЫЕ
-// =====================================
-
-let currentRole = "reader";
-
-let cells = [];
-
-let canEdit = false;
-
-let unsubscribe = null;
-
-let dirty = false;
-
-let currentUser = null;
-
-const defaultRows = 10;
-
-const defaultCols = 5;
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEZMGacGQEMxQ4frp4wyfGv1050L_86h8",
+      authDomain: "workspace-portal-32c3c.firebaseapp.com",
+      projectId: "workspace-portal-32c3c",
+      storageBucket: "workspace-portal-32c3c.firebasestorage.app",
+      messagingSenderId: "548400991853",
+      appId: "1:548400991853:web:e2841cfd714ecd88def964",
+      measurementId: "G-PV966TYQ7N"
+    };
 
 
-// =====================================
-// 3. ЭЛЕМЕНТЫ
-// =====================================
-
-const authBlock = document.getElementById("auth");
-
-const workspace = document.getElementById("workspace");
-
-const table = document.getElementById("dataTable");
-
-const status = document.getElementById("status");
-
-const message = document.getElementById("message");
+    // Firebase initialization
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
 
-// =====================================
-// 4. РЕГИСТРАЦИЯ
-// =====================================
+    // References
+    const authSection = document.getElementById("authSection");
+    const workspace = document.getElementById("workspace");
+    const authForm = document.getElementById("authForm");
+    const authTitle = document.getElementById("authTitle");
+    const authBtn = document.getElementById("authBtn");
+    const authStatus = document.getElementById("authStatus");
+    const switchAuth = document.getElementById("switchAuth");
 
-document.getElementById("register").onclick = async () => {
+    const headerUser = document.getElementById("headerUser");
+    const userEmail = document.getElementById("userEmail");
+    const userRole = document.getElementById("userRole");
+    const permissionText = document.getElementById("permissionText");
 
-    try {
+    const tableBody = document.getElementById("tableBody");
+    const saveStatus = document.getElementById("saveStatus");
+    const updatedInfo = document.getElementById("updatedInfo");
 
-        const email =
-            document.getElementById("email").value.trim();
+    const addRowBtn = document.getElementById("addRowBtn");
+    const addColBtn = document.getElementById("addColBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const searchInput = document.getElementById("searchInput");
 
-        const password =
-            document.getElementById("password").value;
 
-        if (!email || password.length < 6) {
+    // Application state
+    let currentUser = null;
+    let currentRole = "reader";
+    let canEdit = false;
+    let isRegister = false;
 
-            throw new Error(
-                "Введите почту и пароль минимум из 6 символов"
-            );
+    let cells = [];
+    let unsubscribeSheet = null;
+    let saveTimer = null;
+    let isSaving = false;
+    let hasPendingChanges = false;
 
+
+    const defaultRows = 10;
+    const defaultCols = 6;
+
+    const sheetRef = doc(db, "sheets", "main");
+
+
+    // Convert table to Firestore-compatible format.
+    // Firestore does not allow an array directly inside another array.
+    // Therefore each row is stored as an object.
+    function convertCellsForFirebase(data) {
+      return data.map(row => ({
+        values: row.map(value => String(value ?? ""))
+      }));
+    }
+
+
+    // Convert Firestore data back into a regular 2D array.
+    function convertCellsFromFirebase(data) {
+      if (!Array.isArray(data)) {
+        return [];
+      }
+
+      // Compatibility with an older 2D-array format.
+      if (data.length > 0 && Array.isArray(data[0])) {
+        return data.map(row =>
+          row.map(value => String(value ?? ""))
+        );
+      }
+
+      return data.map(row => {
+        if (Array.isArray(row.values)) {
+          return row.values.map(value => String(value ?? ""));
         }
 
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-        message.textContent = "Регистрация успешна!";
-
-    } catch (error) {
-
-        message.textContent = error.message;
-
+        return [];
+      });
     }
 
-};
 
-
-// =====================================
-// 5. ВХОД
-// =====================================
-
-document.getElementById("login").onclick = async () => {
-
-    try {
-
-        const email =
-            document.getElementById("email").value.trim();
-
-        const password =
-            document.getElementById("password").value;
-
-        await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-    } catch (error) {
-
-        message.textContent = error.message;
-
+    function showStatus(element, message, type = "") {
+      element.textContent = message;
+      element.className = "status " + type;
     }
 
-};
 
+    function getRoleName(role) {
+      const roles = {
+        admin: "Администратор",
+        editor: "Редактор",
+        reader: "Читатель"
+      };
 
-// =====================================
-// 6. ВЫХОД
-// =====================================
-
-document.getElementById("logout").onclick = async () => {
-
-    await signOut(auth);
-
-};
-
-
-// =====================================
-// 7. ПРОВЕРКА ПОЛЬЗОВАТЕЛЯ
-// =====================================
-
-onAuthStateChanged(auth, async (user) => {
-
-    if (unsubscribe) {
-
-        unsubscribe();
-
-        unsubscribe = null;
-
+      return roles[role] || "Читатель";
     }
 
-    currentUser = user;
 
-    dirty = false;
+    // Authentication mode
+    switchAuth.addEventListener("click", () => {
+      isRegister = !isRegister;
 
-    cells = [];
+      authTitle.textContent = isRegister
+        ? "Регистрация"
+        : "Вход в WorkTable";
 
-    if (!user) {
+      authBtn.textContent = isRegister
+        ? "Зарегистрироваться"
+        : "Войти";
 
-        authBlock.classList.remove("hidden");
+      switchAuth.textContent = isRegister
+        ? "Уже есть аккаунт? Войти"
+        : "Нет аккаунта? Зарегистрироваться";
 
-        workspace.classList.add("hidden");
-
-        document.getElementById("logout")
-            .classList.add("hidden");
-
-        table.innerHTML = "";
-
-        return;
-
-    }
-
-    try {
-
-        const userRef = doc(db, "users", user.uid);
-
-        let userSnap = await getDoc(userRef);
-
-        // НОВЫЙ ПОЛЬЗОВАТЕЛЬ ПОЛУЧАЕТ READER
-
-        if (!userSnap.exists()) {
-
-            await setDoc(userRef, {
-
-                email: user.email,
-
-                role: "reader"
-
-            });
-
-            userSnap = await getDoc(userRef);
-
-        }
-
-        currentRole = userSnap.data().role;
-
-        canEdit =
-            ["admin", "editor"].includes(currentRole);
-
-        authBlock.classList.add("hidden");
-
-        workspace.classList.remove("hidden");
-
-        document.getElementById("logout")
-            .classList.remove("hidden");
-
-        document.getElementById("userEmail")
-            .textContent = user.email;
-
-        document.getElementById("userRole")
-            .textContent = currentRole;
-
-        document.getElementById("accessInfo")
-            .textContent = canEdit
-            ? "Вы можете редактировать и сохранять таблицу."
-            : "Вы можете только просматривать таблицу.";
-
-        document.getElementById("addRow").disabled =
-            !canEdit;
-
-        document.getElementById("addCol").disabled =
-            !canEdit;
-
-        document.getElementById("save").disabled =
-            !canEdit;
-
-        // ПОДКЛЮЧЕНИЕ К ОБЩЕЙ ТАБЛИЦЕ
-
-        const sheetRef = doc(db, "sheets", "main");
-
-        unsubscribe = onSnapshot(
-            sheetRef,
-
-            async (snapshot) => {
-
-                if (snapshot.exists()) {
-
-                    const data = snapshot.data();
-
-                    // ПРОВЕРКА ПОЛУЧЕННЫХ ДАННЫХ
-
-                    if (Array.isArray(data.cells)) {
-
-                        if (!dirty) {
-
-                            cells = data.cells;
-
-                            renderTable();
-
-                        } else {
-
-                            status.textContent =
-                                "Есть несохранённые изменения. Данные других пользователей получены, но не применены.";
-
-                        }
-
-                    }
-
-                    // ПОСЛЕДНЕЕ СОХРАНЕНИЕ
-
-                    document.getElementById("savedBy")
-                        .textContent =
-                        "Кто сохранил: " +
-                        (data.updatedBy || "Нет данных");
-
-                    if (data.updatedAt) {
-
-                        document.getElementById("savedAt")
-                            .textContent =
-                            "Дата сохранения: " +
-                            data.updatedAt
-                                .toDate()
-                                .toLocaleString("ru-RU");
-
-                    } else {
-
-                        document.getElementById("savedAt")
-                            .textContent =
-                            "Дата сохранения: —";
-
-                    }
-
-                    status.textContent =
-                        dirty
-                        ? "Есть несохранённые изменения"
-                        : "Таблица синхронизирована";
-
-                } else {
-
-                    // ЕСЛИ ТАБЛИЦЫ ЕЩЁ НЕТ
-
-                    cells = Array.from(
-                        { length: defaultRows },
-                        () => Array(defaultCols).fill("")
-                    );
-
-                    if (canEdit) {
-
-                        await setDoc(sheetRef, {
-
-                            cells: cells,
-
-                            updatedBy: user.email,
-
-                            updatedAt: serverTimestamp()
-
-                        });
-
-                    } else {
-
-                        status.textContent =
-                            "Таблица ещё не создана. Обратитесь к администратору.";
-
-                    }
-
-                    renderTable();
-
-                }
-
-            },
-
-            (error) => {
-
-                status.textContent =
-                    "Ошибка синхронизации: " + error.message;
-
-            }
-
-        );
-
-    } catch (error) {
-
-        alert("Ошибка: " + error.message);
-
-        await signOut(auth);
-
-    }
-
-});
-
-
-// =====================================
-// 8. ОТОБРАЖЕНИЕ ТАБЛИЦЫ
-// =====================================
-
-function renderTable() {
-
-    table.innerHTML = "";
-
-    if (!cells.length) return;
-
-    const header = document.createElement("tr");
-
-    cells[0].forEach((_, index) => {
-
-        const th = document.createElement("th");
-
-        th.textContent = "Столбец " + (index + 1);
-
-        header.appendChild(th);
-
+      showStatus(authStatus, "");
     });
 
-    table.appendChild(header);
 
-    cells.forEach((row, rowIndex) => {
+    // Login and registration
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      authBtn.disabled = true;
+      showStatus(authStatus, "Пожалуйста, подождите...");
+
+      try {
+        if (isRegister) {
+          await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+        } else {
+          await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+        }
+
+        authForm.reset();
+
+      } catch (error) {
+        showStatus(
+          authStatus,
+          getFirebaseError(error),
+          "error"
+        );
+      } finally {
+        authBtn.disabled = false;
+      }
+    });
+
+
+    function getFirebaseError(error) {
+      const messages = {
+        "auth/email-already-in-use":
+          "Этот Email уже зарегистрирован. Попробуйте войти.",
+
+        "auth/invalid-email":
+          "Неправильный формат Email.",
+
+        "auth/weak-password":
+          "Пароль должен содержать минимум 6 символов.",
+
+        "auth/invalid-credential":
+          "Неверный Email или пароль.",
+
+        "auth/user-not-found":
+          "Пользователь не найден.",
+
+        "auth/wrong-password":
+          "Неверный пароль.",
+
+        "auth/network-request-failed":
+          "Ошибка сети. Проверьте подключение к интернету.",
+
+        "permission-denied":
+          "Недостаточно прав доступа в Firestore."
+      };
+
+      return messages[error.code] ||
+        error.message ||
+        "Произошла неизвестная ошибка.";
+    }
+
+
+    // Create user profile with reader role by default.
+    async function loadUserRole(user) {
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      if (!userSnap.exists()) {
+        await setDoc(userRef, {
+          email: user.email,
+          role: "reader"
+        });
+
+        return "reader";
+      }
+
+      return userSnap.data().role || "reader";
+    }
+
+
+    // Auth state listener
+    onAuthStateChanged(auth, async (user) => {
+      if (unsubscribeSheet) {
+        unsubscribeSheet();
+        unsubscribeSheet = null;
+      }
+
+      clearTimeout(saveTimer);
+
+      currentUser = user;
+      cells = [];
+      hasPendingChanges = false;
+
+      if (!user) {
+        authSection.classList.remove("hidden");
+        workspace.classList.add("hidden");
+        headerUser.classList.add("hidden");
+        return;
+      }
+
+      try {
+        currentRole = await loadUserRole(user);
+
+        canEdit = ["admin", "editor"].includes(currentRole);
+
+        authSection.classList.add("hidden");
+        workspace.classList.remove("hidden");
+        headerUser.classList.remove("hidden");
+
+        userEmail.textContent = user.email;
+        userRole.textContent = getRoleName(currentRole);
+
+        permissionText.textContent = canEdit
+          ? "Вы можете просматривать и редактировать таблицу."
+          : "У вас есть доступ только для просмотра.";
+
+        addRowBtn.disabled = !canEdit;
+        addColBtn.disabled = !canEdit;
+        saveBtn.disabled = !canEdit;
+
+        listenToSheet();
+
+      } catch (error) {
+        showStatus(
+          authStatus,
+          "Ошибка загрузки профиля: " + getFirebaseError(error),
+          "error"
+        );
+
+        await signOut(auth);
+      }
+    });
+
+
+    // Listen for changes in Firestore
+    function listenToSheet() {
+      showStatus(saveStatus, "Загрузка таблицы...");
+
+      unsubscribeSheet = onSnapshot(
+        sheetRef,
+        async (snapshot) => {
+          try {
+            if (!snapshot.exists()) {
+              cells = Array.from(
+                { length: defaultRows },
+                () => Array(defaultCols).fill("")
+              );
+
+              renderTable();
+
+              if (canEdit) {
+                await setDoc(sheetRef, {
+                  cells: convertCellsForFirebase(cells),
+                  updatedBy: currentUser.email,
+                  updatedAt: serverTimestamp()
+                });
+
+                showStatus(saveStatus, "Таблица создана.", "success");
+              } else {
+                showStatus(
+                  saveStatus,
+                  "Таблица пока не создана. Попросите редактора создать её."
+                );
+              }
+
+              return;
+            }
+
+            // Do not overwrite local edits while they are waiting to save.
+            if (hasPendingChanges || isSaving) {
+              return;
+            }
+
+            const data = snapshot.data();
+
+            cells = convertCellsFromFirebase(data.cells);
+
+            if (cells.length === 0) {
+              cells = Array.from(
+                { length: defaultRows },
+                () => Array(defaultCols).fill("")
+              );
+            }
+
+            renderTable();
+
+            if (data.updatedBy) {
+              const date = data.updatedAt?.toDate
+                ? data.updatedAt.toDate().toLocaleString("ru-RU")
+                : "—";
+
+              updatedInfo.textContent =
+                "Обновил: " + data.updatedBy + " | " + date;
+            }
+
+            showStatus(saveStatus, "Таблица загружена.", "success");
+
+          } catch (error) {
+            showStatus(
+              saveStatus,
+              "Ошибка загрузки: " + getFirebaseError(error),
+              "error"
+            );
+          }
+        },
+        (error) => {
+          showStatus(
+            saveStatus,
+            "Ошибка подключения: " + getFirebaseError(error),
+            "error"
+          );
+        }
+      );
+    }
+
+
+    // Draw table
+    function renderTable() {
+      tableBody.innerHTML = "";
+
+      const query = searchInput.value.trim().toLowerCase();
+
+      cells.forEach((row, rowIndex) => {
+        const rowText = row.join(" ").toLowerCase();
+
+        if (query && !rowText.includes(query)) {
+          return;
+        }
 
         const tr = document.createElement("tr");
 
+        const numberCell = document.createElement("td");
+        numberCell.textContent = rowIndex + 1;
+        tr.appendChild(numberCell);
+
         row.forEach((value, colIndex) => {
+          const td = document.createElement("td");
+          const input = document.createElement("input");
 
-            const td = document.createElement("td");
+          input.type = "text";
+          input.value = value;
+          input.disabled = !canEdit;
+          input.setAttribute(
+            "aria-label",
+            "Строка " + (rowIndex + 1) +
+            ", столбец " + (colIndex + 1)
+          );
 
-            const input = document.createElement("input");
+          input.addEventListener("input", () => {
+            cells[rowIndex][colIndex] = input.value;
+            markChanges();
+          });
 
-            input.type = "text";
-
-            input.value = value ?? "";
-
-            input.disabled = !canEdit;
-
-            input.oninput = () => {
-
-                cells[rowIndex][colIndex] =
-                    input.value;
-
-                dirty = true;
-
-                status.textContent =
-                    "Есть несохранённые изменения";
-
-            };
-
-            td.appendChild(input);
-
-            tr.appendChild(td);
-
+          td.appendChild(input);
+          tr.appendChild(td);
         });
 
-        table.appendChild(tr);
+        tableBody.appendChild(tr);
+      });
 
-    });
-
-    filterTable();
-
-}
-
-
-// =====================================
-// 9. ДОБАВЛЕНИЕ СТРОКИ
-// =====================================
-
-document.getElementById("addRow").onclick = () => {
-
-    if (!canEdit || !cells.length) return;
-
-    cells.push(
-        Array(cells[0].length).fill("")
-    );
-
-    dirty = true;
-
-    renderTable();
-
-    status.textContent =
-        "Добавлена новая строка";
-
-};
-
-
-// =====================================
-// 10. ДОБАВЛЕНИЕ СТОЛБЦА
-// =====================================
-
-document.getElementById("addCol").onclick = () => {
-
-    if (!canEdit || !cells.length) return;
-
-    cells.forEach(row => {
-
-        row.push("");
-
-    });
-
-    dirty = true;
-
-    renderTable();
-
-    status.textContent =
-        "Добавлен новый столбец";
-
-};
-
-
-// =====================================
-// 11. СОХРАНЕНИЕ ТАБЛИЦЫ
-// =====================================
-
-document.getElementById("save").onclick = async () => {
-
-    if (!canEdit || !currentUser) return;
-
-    if (!cells.length) return;
-
-    const saveButton =
-        document.getElementById("save");
-
-    try {
-
-        saveButton.disabled = true;
-
-        status.textContent = "Сохранение...";
-
-        const sheetRef = doc(db, "sheets", "main");
-
-        await setDoc(sheetRef, {
-
-            cells: cells,
-
-            updatedBy: currentUser.email,
-
-            updatedAt: serverTimestamp()
-
-        }, { merge: true });
-
-        dirty = false;
-
-        status.textContent =
-            "Изменения успешно сохранены!";
-
-    } catch (error) {
-
-        status.textContent =
-            "Ошибка сохранения: " + error.message;
-
-    } finally {
-
-        saveButton.disabled = false;
-
+      updateTableInfo();
     }
 
-};
+
+    function updateTableInfo() {
+      document.getElementById("rowCount").textContent =
+        "Строк: " + cells.length;
+
+      const columns = cells.length
+        ? Math.max(...cells.map(row => row.length))
+        : 0;
+
+      document.getElementById("colCount").textContent =
+        "Столбцов: " + columns;
+    }
 
 
-// =====================================
-// 12. ПОИСК ПО ТАБЛИЦЕ
-// =====================================
+    // Mark changes and start automatic save timer
+    function markChanges() {
+      if (!canEdit) return;
 
-document.getElementById("search").oninput = () => {
+      hasPendingChanges = true;
 
-    filterTable();
+      showStatus(saveStatus, "Есть несохранённые изменения...");
 
-};
+      clearTimeout(saveTimer);
 
-function filterTable() {
+      saveTimer = setTimeout(() => {
+        saveTable();
+      }, 1000);
+    }
 
-    const query =
-        document.getElementById("search")
-        .value.toLowerCase();
 
-    const rows = table.querySelectorAll("tr");
+    // Save table to Firestore
+    async function saveTable() {
+      if (!currentUser || !canEdit || isSaving) {
+        return;
+      }
 
-    rows.forEach((row, index) => {
+      if (!hasPendingChanges) {
+        return;
+      }
 
-        if (index === 0) {
+      isSaving = true;
+      hasPendingChanges = false;
 
-            row.style.display = "";
+      saveBtn.disabled = true;
 
-            return;
+      showStatus(saveStatus, "Сохранение...");
 
+      try {
+        await setDoc(sheetRef, {
+          cells: convertCellsForFirebase(cells),
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        });
+
+        showStatus(saveStatus, "Изменения успешно сохранены.", "success");
+
+      } catch (error) {
+        hasPendingChanges = true;
+
+        showStatus(
+          saveStatus,
+          "Ошибка сохранения: " + getFirebaseError(error),
+          "error"
+        );
+
+      } finally {
+        isSaving = false;
+        saveBtn.disabled = !canEdit;
+
+        // Save again if new changes arrived during the previous save.
+        if (hasPendingChanges) {
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(saveTable, 500);
         }
+      }
+    }
 
-        const text = row.textContent.toLowerCase();
 
-        row.style.display =
-            text.includes(query) ? "" : "none";
-
+    // Manual save
+    saveBtn.addEventListener("click", () => {
+      clearTimeout(saveTimer);
+      saveTable();
     });
 
-}
+
+    // Add row
+    addRowBtn.addEventListener("click", () => {
+      if (!canEdit) return;
+
+      const columns = cells.length
+        ? Math.max(...cells.map(row => row.length))
+        : defaultCols;
+
+      cells.push(Array(columns).fill(""));
+
+      renderTable();
+      markChanges();
+    });
 
 
-// =====================================
-// 13. СКАЧИВАНИЕ ТАБЛИЦЫ CSV
-// =====================================
+    // Add column
+    addColBtn.addEventListener("click", () => {
+      if (!canEdit) return;
 
-document.getElementById("export").onclick = () => {
+      if (cells.length === 0) {
+        cells.push(Array(defaultCols).fill(""));
+      }
 
-    if (!cells.length) return;
+      cells.forEach(row => row.push(""));
 
-    const csv = cells.map(row =>
+      renderTable();
+      markChanges();
+    });
 
+
+    // Search
+    searchInput.addEventListener("input", () => {
+      renderTable();
+    });
+
+
+    // Export to CSV
+    exportBtn.addEventListener("click", () => {
+      if (!cells.length) {
+        showStatus(saveStatus, "Таблица пустая.", "error");
+        return;
+      }
+
+      const csv = cells.map(row =>
         row.map(value => {
-
-            const safe = String(value ?? "")
-                .replace(/"/g, '""');
-
-            return '"' + safe + '"';
-
+          const safeValue = String(value ?? "").replace(/"/g, '""');
+          return '"' + safeValue + '"';
         }).join(";")
+      ).join("\n");
 
-    ).join("\r\n");
-
-    const blob = new Blob(
+      const blob = new Blob(
         ["\uFEFF" + csv],
         { type: "text/csv;charset=utf-8;" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "WorkTable.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        clearTimeout(saveTimer);
+
+        if (hasPendingChanges && canEdit) {
+          await saveTable();
+        }
+
+        await signOut(auth);
+      }
     );
 
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.download = "WorkTable.csv";
-
-    link.click();
-
-    URL.revokeObjectURL(url);
-
-};
-
-</script>
+  </script>
 
 </body>
 </html>
