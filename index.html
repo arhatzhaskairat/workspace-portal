@@ -322,7 +322,15 @@ onAuthStateChanged(auth, async (user) => {
 
         unsubscribe = onSnapshot(sheetRef, async (snapshot) => {
             if (snapshot.exists()) {
-                cells = snapshot.data().cells;
+                const data = snapshot.data();
+
+document.getElementById("savedBy").textContent =
+    "Кто сохранил: " + (data.updatedBy || "Неизвестно");
+
+if (data.updatedAt) {
+    document.getElementById("savedAt").textContent =
+        "Дата: " + data.updatedAt.toDate().toLocaleString("ru-RU");
+}
                 renderTable();
             } else if (canEdit) {
                 cells = Array.from(
