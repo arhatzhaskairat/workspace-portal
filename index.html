@@ -6,7 +6,9 @@
 <title>WorkTable — Рабочее пространство</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -20,110 +22,157 @@ header {
     color: white;
     padding: 18px 25px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
-header h2 { margin: 0; }
+header h2 {
+    margin: 0;
+    font-size: 23px;
+}
 
 .container {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: 30px auto;
-    padding: 20px;
+    padding: 15px;
 }
 
 .panel {
     background: white;
-    padding: 25px;
+    padding: 22px;
     border-radius: 12px;
     box-shadow: 0 3px 15px #0000000c;
     margin-bottom: 20px;
 }
 
+.auth {
+    max-width: 420px;
+    margin: 90px auto;
+    text-align: center;
+}
+
 input, button {
-    padding: 11px;
-    border-radius: 6px;
-    border: 1px solid #d5dce6;
     font-size: 14px;
+}
+
+.auth input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
 }
 
 button {
     background: #2463ad;
     color: white;
-    cursor: pointer;
     border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
     margin: 4px;
 }
 
-button:hover { background: #174b88; }
+button:hover {
+    background: #174b88;
+}
 
 button:disabled {
     background: #aab4c1;
     cursor: not-allowed;
 }
 
-.auth {
-    max-width: 400px;
-    margin: 100px auto;
-    text-align: center;
-}
-
-.auth input {
-    display: block;
-    width: 100%;
-    margin: 12px 0;
+.hidden {
+    display: none !important;
 }
 
 .toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 15px;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.toolbar button {
+    margin: 0;
 }
 
 .table-wrap {
     overflow: auto;
-    background: white;
+    width: 100%;
+    border-radius: 8px;
 }
 
 table {
     border-collapse: collapse;
     width: 100%;
     min-width: 650px;
+    background: white;
 }
 
 th, td {
     border: 1px solid #dce2eb;
-    padding: 0;
-    min-width: 120px;
+    min-width: 140px;
 }
 
 th {
     background: #eaf0f8;
-    padding: 12px;
+    padding: 13px;
+    color: #294568;
 }
 
 td input {
     width: 100%;
+    padding: 13px;
     border: none;
-    border-radius: 0;
-    padding: 12px;
+    outline: none;
     background: transparent;
 }
 
 td input:focus {
+    background: #edf5ff;
     outline: 2px solid #3983d5;
-    background: #f1f7ff;
+}
+
+.info {
+    background: #eef4fc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+.small {
+    font-size: 13px;
+    color: #718096;
 }
 
 #status {
     color: #16804a;
-    margin-top: 12px;
+    font-size: 14px;
 }
 
-.hidden { display: none; }
+#search {
+    padding: 12px;
+    width: 100%;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
 
-.small { color: #718096; font-size: 13px; }
+.role {
+    display: inline-block;
+    background: #eaf0f8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8491a3;
+    font-size: 13px;
+}
 </style>
 </head>
 
@@ -134,52 +183,125 @@ td input:focus {
     <button id="logout" class="hidden">Выйти</button>
 </header>
 
-<!-- Авторизация -->
+<!-- АВТОРИЗАЦИЯ -->
+
 <div id="auth" class="panel auth">
-    <h2>Вход в систему</h2>
-    <input id="email" type="email" placeholder="Электронная почта">
-    <input id="password" type="password" placeholder="Пароль">
+
+    <h2>Добро пожаловать!</h2>
+    <p class="small">Войдите в рабочее пространство</p>
+
+    <input
+        id="email"
+        type="email"
+        placeholder="Электронная почта"
+    >
+
+    <input
+        id="password"
+        type="password"
+        placeholder="Пароль"
+    >
 
     <button id="login">Войти</button>
+
     <button id="register">Регистрация</button>
+
     <p id="message"></p>
+
 </div>
 
-<!-- Рабочая область -->
+<!-- ОСНОВНОЙ САЙТ -->
+
 <div id="workspace" class="container hidden">
 
     <div class="panel">
-        <h2>Рабочая таблица</h2>
-        <p>Пользователь: <b id="userEmail"></b></p>
-        <p>Ваша роль: <b id="userRole"></b></p>
+
+        <h2>Рабочее пространство</h2>
+
+        <p>
+            Пользователь:
+            <b id="userEmail"></b>
+        </p>
+
+        <p>
+            Ваша роль:
+            <span class="role" id="userRole"></span>
+        </p>
+
         <p class="small" id="accessInfo"></p>
+
     </div>
 
     <div class="panel">
-        <h3>Таблица №1</h3>
+
+        <h2>Рабочая таблица</h2>
+
+        <p class="small">
+            Общая таблица сотрудников организации
+        </p>
+
+        <input
+            id="search"
+            type="text"
+            placeholder="Поиск по таблице..."
+        >
 
         <div class="toolbar">
-            <button id="addRow">+ Добавить строку</button>
-            <button id="addCol">+ Добавить столбец</button>
-            <button id="save">Сохранить изменения</button>
+
+            <button id="addRow">
+                + Добавить строку
+            </button>
+
+            <button id="addCol">
+                + Добавить столбец
+            </button>
+
+            <button id="save">
+                Сохранить изменения
+            </button>
+
+            <button id="export">
+                Скачать CSV
+            </button>
+
         </div>
 
         <div class="table-wrap">
+
             <table id="dataTable"></table>
+
         </div>
 
-<p id="status">Ожидание данных...</p>
+        <div class="info">
 
-<div style="background:#eef4fc;padding:15px;border-radius:8px;margin-top:15px;">
-    <b>Последнее сохранение</b>
-    <p id="savedBy">Кто сохранил: пока нет данных</p>
-    <p id="savedAt">Дата: —</p>
-</div>
+            <b>Информация о сохранении</b>
+
+            <p id="savedBy">
+                Кто сохранил: пока нет данных
+            </p>
+
+            <p id="savedAt">
+                Дата сохранения: —
+            </p>
+
+        </div>
+
+        <p id="status">Подключение...</p>
+
     </div>
 
 </div>
 
+<footer>
+    WorkTable © 2026 | Рабочее пространство
+</footer>
+
+
 <script type="module">
+
+// =====================================
+// 1. ПОДКЛЮЧЕНИЕ FIREBASE
+// =====================================
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -190,268 +312,605 @@ import {
     signInWithEmailAndPassword,
     onAuthStateChanged,
     signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
+    getFirestore,
     doc,
     getDoc,
     setDoc,
     onSnapshot,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-// 1. ВСТАВЬ СВОИ ДАННЫЕ FIREBASE
+
+// ТВОЯ КОНФИГУРАЦИЯ FIREBASE
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCEZMGacGQEMxQ4frp4wyfGv1050L_86h8",
-  authDomain: "workspace-portal-32c3c.firebaseapp.com",
-  projectId: "workspace-portal-32c3c",
-  storageBucket: "workspace-portal-32c3c.firebasestorage.app",
-  messagingSenderId: "548400991853",
-  appId: "1:548400991853:web:e2841cfd714ecd88def964",
-  measurementId: "G-PV966TYQ7N"
+
+    apiKey: "AIzaSyCEZMGacGQEMxQ4frp4wyfGv1050L_86h8",
+
+    authDomain: "workspace-portal-32c3c.firebaseapp.com",
+
+    projectId: "workspace-portal-32c3c",
+
+    storageBucket: "workspace-portal-32c3c.firebasestorage.app",
+
+    messagingSenderId: "548400991853",
+
+    appId: "1:548400991853:web:e2841cfd714ecd88def964",
+
+    measurementId: "G-PV966TYQ7N"
+
 };
 
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
-// 2. ЭЛЕМЕНТЫ САЙТА
 
-const authBlock = document.getElementById("auth");
-const workspace = document.getElementById("workspace");
-const message = document.getElementById("message");
-const table = document.getElementById("dataTable");
-const status = document.getElementById("status");
+// =====================================
+// 2. ПЕРЕМЕННЫЕ
+// =====================================
 
 let currentRole = "reader";
+
 let cells = [];
-let unsubscribe = null;
+
 let canEdit = false;
 
-// 3. РЕГИСТРАЦИЯ
+let unsubscribe = null;
+
+let dirty = false;
+
+let currentUser = null;
+
+const defaultRows = 10;
+
+const defaultCols = 5;
+
+
+// =====================================
+// 3. ЭЛЕМЕНТЫ
+// =====================================
+
+const authBlock = document.getElementById("auth");
+
+const workspace = document.getElementById("workspace");
+
+const table = document.getElementById("dataTable");
+
+const status = document.getElementById("status");
+
+const message = document.getElementById("message");
+
+
+// =====================================
+// 4. РЕГИСТРАЦИЯ
+// =====================================
 
 document.getElementById("register").onclick = async () => {
+
     try {
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
 
         if (!email || password.length < 6) {
-            throw new Error("Введите почту и пароль от 6 символов");
+
+            throw new Error(
+                "Введите почту и пароль минимум из 6 символов"
+            );
+
         }
 
         await createUserWithEmailAndPassword(
-            auth, email, password
+            auth,
+            email,
+            password
         );
 
         message.textContent = "Регистрация успешна!";
+
     } catch (error) {
+
         message.textContent = error.message;
+
     }
+
 };
 
-// 4. ВХОД
+
+// =====================================
+// 5. ВХОД
+// =====================================
 
 document.getElementById("login").onclick = async () => {
+
     try {
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
         await signInWithEmailAndPassword(
             auth,
-            document.getElementById("email").value,
-            document.getElementById("password").value
+            email,
+            password
         );
+
     } catch (error) {
+
         message.textContent = error.message;
+
     }
+
 };
 
-// 5. ВЫХОД
 
-document.getElementById("logout").onclick = () => signOut(auth);
+// =====================================
+// 6. ВЫХОД
+// =====================================
 
-// 6. ПРОВЕРКА ПРАВ ПОЛЬЗОВАТЕЛЯ
+document.getElementById("logout").onclick = async () => {
+
+    await signOut(auth);
+
+};
+
+
+// =====================================
+// 7. ПРОВЕРКА ПОЛЬЗОВАТЕЛЯ
+// =====================================
 
 onAuthStateChanged(auth, async (user) => {
 
     if (unsubscribe) {
+
         unsubscribe();
+
         unsubscribe = null;
+
     }
 
+    currentUser = user;
+
+    dirty = false;
+
+    cells = [];
+
     if (!user) {
+
         authBlock.classList.remove("hidden");
+
         workspace.classList.add("hidden");
-        document.getElementById("logout").classList.add("hidden");
+
+        document.getElementById("logout")
+            .classList.add("hidden");
+
+        table.innerHTML = "";
+
         return;
+
     }
 
     try {
+
         const userRef = doc(db, "users", user.uid);
+
         let userSnap = await getDoc(userRef);
 
-        // Новый пользователь получает права читателя
+        // НОВЫЙ ПОЛЬЗОВАТЕЛЬ ПОЛУЧАЕТ READER
+
         if (!userSnap.exists()) {
+
             await setDoc(userRef, {
+
                 email: user.email,
+
                 role: "reader"
+
             });
 
             userSnap = await getDoc(userRef);
+
         }
 
         currentRole = userSnap.data().role;
-        canEdit = ["admin", "editor"].includes(currentRole);
+
+        canEdit =
+            ["admin", "editor"].includes(currentRole);
 
         authBlock.classList.add("hidden");
+
         workspace.classList.remove("hidden");
-        document.getElementById("logout").classList.remove("hidden");
 
-        document.getElementById("userEmail").textContent = user.email;
-        document.getElementById("userRole").textContent = currentRole;
+        document.getElementById("logout")
+            .classList.remove("hidden");
 
-        document.getElementById("accessInfo").textContent =
-            canEdit ? "Вам разрешено редактировать таблицу." :
-            "У вас доступ только для чтения.";
+        document.getElementById("userEmail")
+            .textContent = user.email;
 
-        ["addRow", "addCol", "save"].forEach(id => {
-            document.getElementById(id).disabled = !canEdit;
-        });
+        document.getElementById("userRole")
+            .textContent = currentRole;
 
-        // 7. ПОДКЛЮЧЕНИЕ ОБЩЕЙ ТАБЛИЦЫ
+        document.getElementById("accessInfo")
+            .textContent = canEdit
+            ? "Вы можете редактировать и сохранять таблицу."
+            : "Вы можете только просматривать таблицу.";
+
+        document.getElementById("addRow").disabled =
+            !canEdit;
+
+        document.getElementById("addCol").disabled =
+            !canEdit;
+
+        document.getElementById("save").disabled =
+            !canEdit;
+
+        // ПОДКЛЮЧЕНИЕ К ОБЩЕЙ ТАБЛИЦЕ
 
         const sheetRef = doc(db, "sheets", "main");
 
-        unsubscribe = onSnapshot(sheetRef, async (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.data();
+        unsubscribe = onSnapshot(
+            sheetRef,
 
-document.getElementById("savedBy").textContent =
-    "Кто сохранил: " + (data.updatedBy || "Неизвестно");
+            async (snapshot) => {
 
-if (data.updatedAt) {
-    document.getElementById("savedAt").textContent =
-        "Дата: " + data.updatedAt.toDate().toLocaleString("ru-RU");
-}
-                renderTable();
-            } else if (canEdit) {
-                cells = Array.from(
-                    {length: 10},
-                    () => Array(5).fill("")
-                );
+                if (snapshot.exists()) {
 
-                await setDoc(sheetRef, {cells});
-            } else {
-                cells = Array.from(
-                    {length: 10},
-                    () => Array(5).fill("")
-                );
-                renderTable();
+                    const data = snapshot.data();
+
+                    // ПРОВЕРКА ПОЛУЧЕННЫХ ДАННЫХ
+
+                    if (Array.isArray(data.cells)) {
+
+                        if (!dirty) {
+
+                            cells = data.cells;
+
+                            renderTable();
+
+                        } else {
+
+                            status.textContent =
+                                "Есть несохранённые изменения. Данные других пользователей получены, но не применены.";
+
+                        }
+
+                    }
+
+                    // ПОСЛЕДНЕЕ СОХРАНЕНИЕ
+
+                    document.getElementById("savedBy")
+                        .textContent =
+                        "Кто сохранил: " +
+                        (data.updatedBy || "Нет данных");
+
+                    if (data.updatedAt) {
+
+                        document.getElementById("savedAt")
+                            .textContent =
+                            "Дата сохранения: " +
+                            data.updatedAt
+                                .toDate()
+                                .toLocaleString("ru-RU");
+
+                    } else {
+
+                        document.getElementById("savedAt")
+                            .textContent =
+                            "Дата сохранения: —";
+
+                    }
+
+                    status.textContent =
+                        dirty
+                        ? "Есть несохранённые изменения"
+                        : "Таблица синхронизирована";
+
+                } else {
+
+                    // ЕСЛИ ТАБЛИЦЫ ЕЩЁ НЕТ
+
+                    cells = Array.from(
+                        { length: defaultRows },
+                        () => Array(defaultCols).fill("")
+                    );
+
+                    if (canEdit) {
+
+                        await setDoc(sheetRef, {
+
+                            cells: cells,
+
+                            updatedBy: user.email,
+
+                            updatedAt: serverTimestamp()
+
+                        });
+
+                    } else {
+
+                        status.textContent =
+                            "Таблица ещё не создана. Обратитесь к администратору.";
+
+                    }
+
+                    renderTable();
+
+                }
+
+            },
+
+            (error) => {
+
+                status.textContent =
+                    "Ошибка синхронизации: " + error.message;
+
             }
 
-            status.textContent = "Данные синхронизированы";
-        });
+        );
 
     } catch (error) {
-        alert("Ошибка доступа: " + error.message);
+
+        alert("Ошибка: " + error.message);
+
         await signOut(auth);
+
     }
+
 });
 
+
+// =====================================
 // 8. ОТОБРАЖЕНИЕ ТАБЛИЦЫ
+// =====================================
 
 function renderTable() {
 
     table.innerHTML = "";
 
+    if (!cells.length) return;
+
     const header = document.createElement("tr");
 
     cells[0].forEach((_, index) => {
+
         const th = document.createElement("th");
+
         th.textContent = "Столбец " + (index + 1);
+
         header.appendChild(th);
+
     });
 
     table.appendChild(header);
 
     cells.forEach((row, rowIndex) => {
 
-        if (rowIndex === 0) return;
-
         const tr = document.createElement("tr");
 
         row.forEach((value, colIndex) => {
 
             const td = document.createElement("td");
+
             const input = document.createElement("input");
 
+            input.type = "text";
+
             input.value = value ?? "";
+
             input.disabled = !canEdit;
 
             input.oninput = () => {
-                cells[rowIndex][colIndex] = input.value;
-                status.textContent = "Есть несохранённые изменения";
+
+                cells[rowIndex][colIndex] =
+                    input.value;
+
+                dirty = true;
+
+                status.textContent =
+                    "Есть несохранённые изменения";
+
             };
 
             td.appendChild(input);
+
             tr.appendChild(td);
+
         });
 
         table.appendChild(tr);
+
     });
+
+    filterTable();
+
 }
 
+
+// =====================================
 // 9. ДОБАВЛЕНИЕ СТРОКИ
+// =====================================
 
 document.getElementById("addRow").onclick = () => {
 
-    if (!canEdit) return;
+    if (!canEdit || !cells.length) return;
 
-    cells.push(Array(cells[0].length).fill(""));
+    cells.push(
+        Array(cells[0].length).fill("")
+    );
+
+    dirty = true;
+
     renderTable();
+
+    status.textContent =
+        "Добавлена новая строка";
+
 };
 
+
+// =====================================
 // 10. ДОБАВЛЕНИЕ СТОЛБЦА
+// =====================================
 
 document.getElementById("addCol").onclick = () => {
 
-    if (!canEdit) return;
+    if (!canEdit || !cells.length) return;
 
-    cells.forEach(row => row.push(""));
+    cells.forEach(row => {
+
+        row.push("");
+
+    });
+
+    dirty = true;
+
     renderTable();
+
+    status.textContent =
+        "Добавлен новый столбец";
+
 };
 
-// 11. СОХРАНЕНИЕ ОБЩЕЙ ТАБЛИЦЫ
+
+// =====================================
+// 11. СОХРАНЕНИЕ ТАБЛИЦЫ
+// =====================================
 
 document.getElementById("save").onclick = async () => {
 
-    if (!canEdit) return;
+    if (!canEdit || !currentUser) return;
+
+    if (!cells.length) return;
+
+    const saveButton =
+        document.getElementById("save");
 
     try {
-        const user = auth.currentUser;
 
-        await setDoc(doc(db, "sheets", "main"), {
+        saveButton.disabled = true;
+
+        status.textContent = "Сохранение...";
+
+        const sheetRef = doc(db, "sheets", "main");
+
+        await setDoc(sheetRef, {
+
             cells: cells,
-            updatedBy: user.email,
+
+            updatedBy: currentUser.email,
+
             updatedAt: serverTimestamp()
+
         }, { merge: true });
 
-        status.textContent = "Изменения успешно сохранены!";
+        dirty = false;
+
+        status.textContent =
+            "Изменения успешно сохранены!";
 
     } catch (error) {
-        status.textContent = "Ошибка сохранения: " + error.message;
+
+        status.textContent =
+            "Ошибка сохранения: " + error.message;
+
+    } finally {
+
+        saveButton.disabled = false;
+
     }
+
 };
 
-    if (!canEdit) return;
 
-    try {
-        await setDoc(doc(db, "sheets", "main"), {
-            cells: cells
-        });
+// =====================================
+// 12. ПОИСК ПО ТАБЛИЦЕ
+// =====================================
 
-        status.textContent = "Изменения успешно сохранены!";
-    } catch (error) {
-        status.textContent = "Ошибка сохранения: " + error.message;
-    }
+document.getElementById("search").oninput = () => {
+
+    filterTable();
+
+};
+
+function filterTable() {
+
+    const query =
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    const rows = table.querySelectorAll("tr");
+
+    rows.forEach((row, index) => {
+
+        if (index === 0) {
+
+            row.style.display = "";
+
+            return;
+
+        }
+
+        const text = row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(query) ? "" : "none";
+
+    });
+
+}
+
+
+// =====================================
+// 13. СКАЧИВАНИЕ ТАБЛИЦЫ CSV
+// =====================================
+
+document.getElementById("export").onclick = () => {
+
+    if (!cells.length) return;
+
+    const csv = cells.map(row =>
+
+        row.map(value => {
+
+            const safe = String(value ?? "")
+                .replace(/"/g, '""');
+
+            return '"' + safe + '"';
+
+        }).join(";")
+
+    ).join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "WorkTable.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
 };
 
 </script>
